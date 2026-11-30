@@ -1,0 +1,72 @@
+================================================================================
+ROTEIRO DE SIMULAÇÃO EMT (MATLAB/SIMULINK R2024b) — CENÁRIOS C5 E C6
+Validação do Modelo Reduzido (ROM) e Conformidade ISO 8528-5:2025 (Classe G2)
+================================================================================
+
+1. CONFIGURAÇÃO GLOBAL DO SOLVER (OBRIGATÓRIA PARA C5 E C6)
+   - Modo do powergui: Continuous (NÃO usar Discrete).
+   - Solver: ode23tb (stiff/TR-BDF2), Variable-step.
+   - Max step size: 1e-4 s | Relative tolerance: 1e-4 | Stop time: 15 s.
+   - Verificação de convergência numérica (step-halving): reduzir Max step size
+     para 5e-5 s no pior caso dinâmico (C5, H = 0.5 s, Td = 50 ms) altera o
+     nadir em < 0.01 Hz (56.30 Hz) e trec em < 0.01 s (4.17 s).
+
+2. MODELAGEM FÍSICA DA REDE, CARGAS E MALHA DE CONTROLE
+   - Cargas principais (BUS_1, BUS_2, BUS_3): blocos Three-Phase Dynamic Load
+     (potência ativa e reativa constantes, P-Q), totalizando 12.0 MW + 3.944 Mvar
+     no regime base.
+   - Estabilidade numérica e compensação: 4 cargas resistivas de 50 kW (uma por
+     barra) + banco de capacitores de 2.0 Mvar na barra final (BUS_3).
+   - Regulador de Velocidade (Governor) e Turbina:
+     * Referência de potência: Pref_gov = Pm0_gov (obtido pelo Load Flow).
+     * PID Controller: P = Kp_gov, I = Ki_gov, D = Kd_gov (0), integrador
+       inicializado em PID_int0 = 0, saturação de saída [-0.3, +0.3] pu.
+     * Rate Limiter: +/- 0.5 pu/s.
+     * Atraso de transporte: Transport Delay = Td_gov (0 ou 0.050 s), condição
+       inicial = Pm0_gov.
+     * Dinâmica da turbina: State-Space 1/(Tm*s + 1) com Tm = 0.35 s e condição
+       inicial = Pm0_gov.
+     * Saturação mecânica final: [0, 0.88] pu (limite contínuo de operação).
+
+3. CENÁRIO C5 — DEGRAU DE 2 MW DA FESTIVIDADE (MascaraDigitalC52.slx)
+   - Topologia: 10 blocos em paralelo (40 geradores, Sn = 20.12 MVA, 13.8 kV).
+   - Regime inicial (0 <= t < 1.0 s): carga base de 12.2 MW (com resistores de
+     50 kW); bloco Dynamic Load da festividade em BUS_3 com External control of
+     PQ marcado, Po = 1e-3 W, Qo = 0 var, e sinais Step indo de 0 para P_fest
+     (2.0e6 W) e Q_fest (657368 var) em t = 1.0 s.
+   - Inicialização Load Flow: Pm0_est = 0.62072 pu (geração ativa = 12.4403 MW).
+   - Fluxo de execução para variar H_maq, Kp_gov, Ki_gov e Td_gov:
+     1) Editar parâmetros no InitFcn (Seções 4 e 7b) e clicar em OK.
+     2) Pressionar Ctrl+D (atualizar diagrama) e Ctrl+T (simular).
+     3) Extrair métricas no Command Window:
+        t = ScopeData.time; w = ScopeData.signals.values;
+        m = metricas_evento(t, w, 1.0, fn, [0.5 G2_banda_rec]);
+        atende_G2 = (m.nadir_Hz >= G2_f_min) && (m.trec_s(2) <= G2_t_rec)
+        grafico_evento(t, w, fn, G2_f_min, G2_f_banda, 'Cen_HX_TdX_prop.png');
+
+4. CENÁRIO C6 — PERDA DE 1 BLOCO A 14 MW (MascaraDigitalC62.slx)
+   - Topologia: duas máquinas equivalentes operando em paralelo na barra BG1:
+     * G_rem (G1): 9 blocos (36 unidades, Sn_rem = 18.108 MVA, trafo 18.5 MVA),
+       tipo swing (1.00 pu, 0 deg). Pm0_gov1 = 0.735063 pu.
+     * G_trip (G2): 1 bloco (4 unidades, Sn_trip = 2.012 MVA, trafo 2.0 MVA,
+       Z = 6.97%), tipo PV (P = 1.44 MW, V = 1.00 pu). Pm0_gov2 = 0.718795 pu.
+   - Regime inicial (0 <= t < 1.0 s): festividade ligada desde t = 0 (carga total
+     de 14.0 MW + resistores de 50 kW); Three-Phase Breaker entre T_trip e BG1
+     inicialmente fechado (closed).
+   - Perturbação: abertura do Three-Phase Breaker em t = 1.0 s (desconexão de
+     1.446 MW, equivalente a 0.0798 pu na base remanescente de 18.108 MVA).
+   - Medição: ScopeData conectado à velocidade rotórica wm (pu) de G_rem (G1).
+
+5. SÍNTESE DOS RESULTADOS VALIDADOS (ISO 8528-5:2025 CLASSE G2: >= 54 Hz, <= 5 s)
+   - Sintonia Proposta (Kp = 5.0, Ki = 1.25, Td = 50 ms): atende G2 em 100% dos
+     casos de C5 e C6 para H = 0.5, 1.0 e 1.5 s.
+   - Sintonia Antiga (Kp = 2.0, Ki = 0.5, Td = 50 ms): falha em trec no C5 para
+     H = 0.5 s (6.45 s) e H = 1.5 s (5.31 s), e opera no limite em C6 para
+     H = 1.5 s (4.84 s).
+   - Pendências resolvidas:
+     * Oscilação divergente anterior em H = 0.5 s desaparece no solver contínuo
+       (C5 Trial Td = 0: trec = 2.77 s), confirmando artefato numérico discreto.
+     * Par de borda (Kp = 4.0, Ki = 1.5) em H = 0.5 s é estável (trec = 4.26 s
+       com Td = 0; 4.58 s com Td = 50 ms), porém com sobressinal elevado
+       (+1.29 Hz e +1.49 Hz), justificando a escolha interior (5.0, 1.25).
+================================================================================
