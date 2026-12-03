@@ -4,6 +4,8 @@ Diego Rol Melquiades, Júlio Daniel Libório Lima de Andrade and Israel Gondres 
 
 This repository contains the simulation models, input data, and verification scripts supporting the manuscript submitted to *IEEE Latin America Transactions*.
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24790241.svg)](https://doi.org/10.5281/zenodo.24790241)
+
 ## Repository Structure
 - `code/`: Python and MATLAB scripts that reproduce all numerical tables, compliance maps, and figures in the manuscript:
   - `steady_state.py` & `corrected_events.py`: Steady-state radial load flow, block commitment, fuel consumption, cost, $\text{CO}_2$ emissions, and corrected contingency benchmarks (Tables I–IV and Fig. 3).
