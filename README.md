@@ -5,7 +5,7 @@
 This repository contains the simulation models, input data, and verification scripts supporting the paper:
 
 > **Inertia-Robust Governor Tuning for ISO 8528-5 Frequency Compliance of an Isolated Multi-Unit Diesel Power Plant in the Amazon**  
-> Diego Rol Melquiades, Júlio Daniel Libório Lima de Andrade, Edmundo Alves Neto, Filiphe Marques Cruz, and Israel Gondres Torné
+> Diego Rol Melquiades, Júlio Daniel Libório Lima de Andrade and Israel Gondres Torné
 
 ## Repository Structure
 
