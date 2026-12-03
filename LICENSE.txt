@@ -5,7 +5,7 @@
 ```text
 MIT License
 
-Copyright (c) 2026 Diego Rol Melquiades, Júlio Daniel Libório Lima de Andrade, Edmundo Alves Neto, Filiphe Marques Cruz, Israel Gondres Torné
+Copyright (c) 2026 Diego Rol Melquiades, Júlio Daniel Libório Lima de Andrade, Israel Gondres Torné
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
