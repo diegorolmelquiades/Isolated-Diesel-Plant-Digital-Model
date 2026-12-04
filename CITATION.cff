@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or dataset, please cite it as below."
-title: "G-meo-Digital: Simulation files, load curve and verification scripts of the isolated diesel plant model"
+title: "Isolated-Diesel-Plant-Digital-Model: Simulation files, load curve and verification scripts"
 authors:
   - family-names: "Melquiades"
     given-names: "Diego Rol"
@@ -11,7 +11,8 @@ authors:
   - family-names: "Torné"
     given-names: "Israel Gondres"
     orcid: "https://orcid.org/0000-0002-1267-1878"
-version: "1.0.0"
-date-released: "2026-11-30"
+version: "1.0.1"
+doi: "10.5281/zenodo.24790241"
+date-released: "2026-11-03"
 license: "MIT"
 repository-code: "https://github.com/diegorolmelquiades/Isolated-Diesel-Plant-Digital-Model"
