@@ -1,4 +1,4 @@
-# Python & MATLAB Scripts — Release v1.0.1 (Reproduces the LATAM Manuscript)
+# Python & MATLAB Scripts — Release v1.0.2 (Reproduces the LATAM Manuscript)
 
 Python 3.10+, install dependencies via `pip install -r requirements.txt`.
 Run the Python scripts from this folder (`code/`) in the order below (each script writes the JSON/NPZ files read by subsequent scripts):
