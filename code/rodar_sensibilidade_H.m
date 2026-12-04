@@ -1,5 +1,4 @@
 % RODAR_SENSIBILIDADE_H  Roda o cenario atual (C5 ou C6) para varios valores de H e imprime as metricas.
-% NAO TESTADO no seu modelo: se der erro, rode manualmente (trocar H_maq, rodar o script, simular).
 % Pre-requisitos: modelo aberto; cenario escolhido na Secao 0 de dados_cenarios.m; Load Flow ja aplicado;
 % ramos do evento DESCOMENTADOS (C5: festa+banco; C6: degrau); scope da velocidade com log "ScopeData"
 % (Structure With Time). Este arquivo e um SCRIPT (executar no Command Window, nao no InitFcn).
@@ -10,11 +9,11 @@ if ~any(strcmp(cenario, {'C5','C6'}))
 end
 set_param(mdl, 'FastRestart', 'off'); % com Fast Restart ligado, parametros nao sintonizaveis ficam desatualizados
 Hs    = [0.5 1.0 1.2 1.5];            % inclui 1,2 s para a figura comparativa (e como conferencia)
-Tstop = '20';
+Tstop = '15';
 curvas = cell(1, numel(Hs));
 tab   = nan(numel(Hs), 6);            % H | nadir (Hz) | RoCoF (Hz/s) | trec 2 % (s) | sobressinal (Hz) | atende
 for i = 1:numel(Hs)
-    assignin('base', 'H_sens', Hs(i));                 % dados_cenarios.m (InitFcn) usa H_sens se existir
+    assignin('base', 'H_sens', Hs(i));                 % dados_cenarios.m (InitFcn) (C5 ou C6)
     simOut = sim(mdl, 'StopTime', Tstop);
     try,   SD = simOut.get('ScopeData');               % dados do scope vindos da simulacao
     catch, SD = evalin('base', 'ScopeData');           % ou da variavel no workspace
