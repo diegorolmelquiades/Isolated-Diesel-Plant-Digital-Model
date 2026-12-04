@@ -4,7 +4,7 @@ Diego Rol Melquiades, Júlio Daniel Libório Lima de Andrade and Israel Gondres 
 
 This repository contains the simulation models, input data, and verification scripts supporting the manuscript submitted to *IEEE Latin America Transactions*.
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24790241.svg)](https://doi.org/10.5281/zenodo.24790241)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24835255.svg)](https://doi.org/10.5281/zenodo.24835255)
 
 ## Manuscript Mapping (Tables and Figures)
 - **Table I** (Load-flow cross-validation against Simscape Electrical): `code/lf_vs_simscape.py`
