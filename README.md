@@ -7,13 +7,15 @@ This repository contains the simulation models, input data, and verification scr
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24835255.svg)](https://doi.org/10.5281/zenodo.24835255)
 
 ## Manuscript Mapping (Tables and Figures)
-- **Table I** (Load-flow cross-validation against Simscape Electrical): `code/lf_vs_simscape.py`
-- **Table II** (24-h dispatch, fuel consumption, cost, and $\text{CO}_2$ emissions) & **Table III** ($N-1$ reserve verification): `code/steady_state.py`
-- **Table IV** (Contingency event benchmarks C1–C6): `code/table_events.py` (using `code/corrected_events.py`)
-- **Table V** (Inertia–dead-time–gain robustness and sensitivity verification): `code/tuning_map.py`, `code/deadtime_check.py`, `code/itae_benchmark2.py`, and `code/extra_analyses.py`
-- **Table VI** (Three-phase EMT transient metrics): `code/rodar_sensibilidade_H.m`, `code/metricas_evento.m`, and `code/grafico_evento.m` (with `simulink/MascaraDigitalC52.slx` and `simulink/MascaraDigitalC62.slx`)
-- **Figs. 3–5** (Load/dispatch profiles, compliance maps, and governor dynamic trajectories): `code/figures.py` and `code/fig_loop.py`
-- **Fig. 6** (EMT vs. ROM frequency overlay for C5 and C6 at $H = 0.5\text{ s}$): `code/plot_emt_vs_rom.py`
+- Table I (Load flow vs. EMT load flow, base case): code/lf_vs_simscape.py
+- Table II (Block commitment, fuel, cost and CO2 over 24 h) and Table III (N-1 capacity at the peak): code/steady_state.py, code/fuel_curve_sensitivity.py
+- Table IV (Reduced-order results, trial vs. proposed tuning, events C5 and C6): code/table_events.py (event parameters from code/corrected_events.py)
+- Table V (Robustness of the tunings): code/tuning_map.py, code/deadtime_check.py, code/itae_benchmark2.py, code/extra_analyses.py
+- Table VI (EMT verification): code/rodar_sensibilidade_H.m, code/metricas_evento.m, code/grafico_evento.m with simulink/MascaraDigitalC52.slx and simulink/MascaraDigitalC62.slx
+- Fig. 1 (Single-line diagram) and Figs. 3–5 (Daily operation, compliance map, reduced-order frequency response): code/figures.py
+- Fig. 2 (Speed-governor loop): code/fig_loop.py
+- Fig. 6 (EMT vs. reduced-order frequency, H = 0.5 s): code/plot_emt_vs_rom.py with code/emt_C5_H05.csv and code/emt_C6_H05.csv
+- Graphical abstract: code/graphical_abstract.py (replace with ga.py from the v3.4 package)
 
 ## Repository Structure
 - `code/`: Python and MATLAB scripts that reproduce all numerical tables, compliance maps, and figures in the manuscript:
