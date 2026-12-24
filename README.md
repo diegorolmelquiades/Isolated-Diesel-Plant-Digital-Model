@@ -21,7 +21,7 @@ This repository contains the simulation models, input data, and verification scr
 - `code/`: Python and MATLAB scripts that reproduce all numerical tables, compliance maps, and figures in the manuscript:
   - `lf_vs_simscape.py` & `validate_vs_simscape.py`: Steady-state load-flow verification against Simscape Electrical (**Table I**).
   - `steady_state.py` & `corrected_events.py`: Radial load flow, 24-h block commitment, fuel consumption, cost, $\text{CO}_2$ emissions (**Table II**), $N-1$ contingency assessment (**Table III**), and corrected event parameters.
-  - `table_events.py`: Generates the contingency benchmark metrics across Scenarios C1–C6 (**Table IV**).
+  - `table_events.py`: Generates the contingency benchmark metrics across events C1–C6 (**Table IV**).
   - `dynamics.py`: Reduced-order frequency model (ROM) with actuator rate limit, engine dead time ($T_d$), engine time constant ($T_m = 1.0\text{ s}$), and saturating PI governor.
   - `tuning_map.py`, `deadtime_check.py`, `itae_benchmark2.py` & `extra_analyses.py`: Inertia–dead-time–gain compliance maps and robustness verification across $H \in [0.5, 1.5]\text{ s}$ and $T_d \in [0, 100]\text{ ms}$ (**Table V**).
   - `fuel_curve_sensitivity.py` & `graphical_abstract.py`: Fuel-curve sensitivity check and graphical abstract generation.
