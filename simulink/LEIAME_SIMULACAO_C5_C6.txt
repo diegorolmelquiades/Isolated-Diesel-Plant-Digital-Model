@@ -1,5 +1,5 @@
 ================================================================================
-ROTEIRO DE SIMULAÇÃO EMT (MATLAB/SIMULINK R2024b) — CENÁRIOS C5 E C6
+ROTEIRO DE SIMULAÇÃO EMT (MATLAB/SIMULINK R2024b) — EVENTOS C5 E C6
 Validação do Modelo Reduzido (ROM) e Conformidade ISO 8528-5:2025 (Classe G2)
 ================================================================================
 
@@ -28,7 +28,7 @@ Validação do Modelo Reduzido (ROM) e Conformidade ISO 8528-5:2025 (Classe G2)
        inicial = Pm0_gov.
   - Saturação mecânica final: [0, 0.88] pu (limite contínuo de operação).
 
-3. CENÁRIO C5 — DEGRAU DE 2 MW DA FESTIVIDADE (MascaraDigitalC52.slx)
+3. EVENTO C5 — DEGRAU DE 2 MW DA FESTIVIDADE (MascaraDigitalC52.slx)
 - Topologia: 10 blocos em paralelo (40 geradores, Sn = 20.12 MVA, 13.8 kV).
   - Regime inicial (0 <= t < 1.0 s): carga base de 12.2 MW (com resistores de
      50 kW); bloco Dynamic Load da festividade em BUS_3 com External control of
@@ -44,7 +44,7 @@ Validação do Modelo Reduzido (ROM) e Conformidade ISO 8528-5:2025 (Classe G2)
         atende_G2 = (m.nadir_Hz >= G2_f_min) && (m.trec_s(2) <= G2_t_rec)
         grafico_evento(t, w, fn, G2_f_min, G2_f_banda, 'Cen_HX_TdX_prop.png');
 
-4. CENÁRIO C6 — PERDA DE 1 BLOCO A 14 MW (MascaraDigitalC62.slx)
+4. EVENTO C6 — PERDA DE 1 BLOCO A 14 MW (MascaraDigitalC62.slx)
 - Topologia: duas máquinas equivalentes operando em paralelo na barra BG1:
   - G_rem (G1): 9 blocos (36 unidades, Sn_rem = 18.108 MVA, trafo 18.5 MVA),
        tipo swing (1.00 pu, 0 deg). Pm0_gov1 = 0.735063 pu.
